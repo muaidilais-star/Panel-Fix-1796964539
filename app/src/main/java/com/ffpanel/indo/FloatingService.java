@@ -40,20 +40,8 @@ public class FloatingService extends Service {
         title.setTextSize(18);
         title.setGravity(Gravity.CENTER);
         title.setPadding(0, 0, 0, 20);
-        menu.addView(title);
-
-        addSwitch("HS Kepala", true);
-        addSwitch("ESP Kotak", false);
-        addSwitch("ESP Darah", false);
-
-        lp = new WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
-        lp.gravity = Gravity.TOP | Gravity.START;
-        lp.x = 100; lp.y = 200;
         
-        menu.setOnTouchListener(new View.OnTouchListener() {
+        title.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {
                 switch (event.getAction()) {
@@ -73,6 +61,19 @@ public class FloatingService extends Service {
             }
         });
 
+        menu.addView(title);
+
+        addSwitch("HS Kepala", true);
+        addSwitch("ESP Kotak", false);
+        addSwitch("ESP Darah", false);
+
+        lp = new WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.TOP | Gravity.START;
+        lp.x = 100; lp.y = 200;
+        
         wm.addView(menu, lp);
     }
 
