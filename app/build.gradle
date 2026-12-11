@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.ffpanel.indo'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.ffpanel.indo"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+}
